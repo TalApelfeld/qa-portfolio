@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Personal / secrets — never commit these to a public portfolio
+*.postman_collection.json
+*.postman_environment.json
+secrets.*
+.env
+.env.*
+credentials.*
