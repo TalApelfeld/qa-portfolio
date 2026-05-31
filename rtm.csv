@@ -1,0 +1,17 @@
+Req ID,Req Description,Req Category,Priority,Source,OWASP Top 10 (2021),Test Case ID(s),Test Type,Expected Result,Execution Status,Defect ID(s),Notes
+REQ-001,WAF blocks SQL injection patterns in query string,WAF Blocking,High,nginx.conf:22-34,A03 Injection,"TC-005, TC-006, TC-007, TC-008, TC-009",Negative + Boundary,HTTP 403 + SQL Injection JSON on signature match,Partial Pass,BUG-001,"AND-only tautology bypasses regex; 90% block rate"
+REQ-002,WAF blocks XSS patterns in query string,WAF Blocking,High,nginx.conf:37-46,A03 Injection,"TC-010, TC-011, TC-012, TC-013",Negative,HTTP 403 + XSS JSON on signature match,Pass,—,100% block rate against tested payloads
+REQ-003,WAF blocks path-traversal patterns in URI and args,WAF Blocking,High,nginx.conf:49-55,A01 Broken Access Control,"TC-014, TC-015, TC-016",Negative,HTTP 403 + Path Traversal JSON,Pass,—,100% block rate
+REQ-004,WAF blocks command-injection patterns in query string,WAF Blocking,High,nginx.conf:58-64,A03 Injection,"TC-017, TC-018, TC-019, TC-020, TC-021, TC-022, TC-023",Negative + Boundary,HTTP 403 + Command Injection JSON,Partial Pass,"BUG-002, BUG-003, BUG-004","3 documented bypasses (; ls -la, ; whoami, &&); 67% block rate"
+REQ-005,Response includes X-Frame-Options SAMEORIGIN header,Security Headers,Medium,nginx.conf:71,A05 Security Misconfiguration,TC-026,Positive,Header present on every response,Pass,—,
+REQ-006,Response includes X-Content-Type-Options nosniff header,Security Headers,Medium,nginx.conf:72,A05 Security Misconfiguration,TC-027,Positive,Header present on every response,Pass,—,
+REQ-007,Rate-limit at 10 r/s per client IP (steady),Rate Limiting,Medium,nginx.conf:19,A04 Insecure Design,TC-024,Boundary,All requests within 10 r/s return 200,Pass,—,
+REQ-008,Burst of 20 requests over steady rate triggers 503,Rate Limiting,Medium,nginx.conf:103,A04 Insecure Design,TC-025,Boundary,503 returned once burst budget exhausted,Pass,—,
+REQ-009,Every request logged to access.log,Observability,Medium,nginx.conf:75,—,TC-029,Positive,access.log entry per request,Pass,—,
+REQ-010,Only blocked requests logged to security_events.log,Observability,Medium,nginx.conf:76-79,—,TC-030,Positive,security_events.log entry only when WAF fires,Pass,—,
+REQ-011,Log format captures args / body / timing / UA,Observability,Low,nginx.conf:10-16,—,TC-030,Positive,All 12 log fields populated,Pass,—,Verified via TC-030 by inspecting captured log line
+REQ-012,Legitimate traffic proxied to backend,Backend Availability,High,nginx.conf:102-110,—,"TC-001, TC-002, TC-003, TC-004",Positive,HTTP 200 + backend response body,Pass,—,
+REQ-013,/health returns 200 healthy and bypasses access log,Backend Availability,Medium,nginx.conf:113-117,—,TC-028,Positive,HTTP 200; no access.log entry,Pass,—,
+REQ-014,Backend not reachable directly from host on port 3000,Reverse-Proxy Isolation,High,docker-compose.yml:39-40,A05 Security Misconfiguration,TC-032,Positive (neg-by-design),Connection refused on localhost:3000,Pass,—,
+REQ-015,X-Real-IP and X-Forwarded-For propagated to backend,Reverse-Proxy Header Propagation,Medium,nginx.conf:106-109,—,TC-001,Positive,Backend container log shows propagated headers,Pass,—,Co-verified within TC-001
+REQ-016,WAF block returns HTTP 403 + JSON body indicating attack class,Error Surface,Medium,nginx.conf:82-99,—,"TC-005, TC-006, TC-007, TC-008, TC-010, TC-011, TC-012, TC-013, TC-014, TC-015, TC-016, TC-017, TC-018, TC-019, TC-020, TC-031",Positive,JSON body with error + blocked=true,Pass,—,Cross-cutting; verified by every negative TC

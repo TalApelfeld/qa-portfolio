@@ -1,0 +1,17 @@
+Req ID,Req Description,Req Category,Priority,Source,OWASP Top 10 (2021)
+REQ-001,WAF blocks SQL injection patterns in query string (union/select/from/insert/delete/drop/update/exec/'.*or.*'/--/comments),WAF Blocking,High,nginx.conf:22-34,A03 Injection (SQLi)
+REQ-002,WAF blocks XSS patterns in query string (<script/javascript:/onerror=/onload=/<iframe/alert(/eval(),WAF Blocking,High,nginx.conf:37-46,A03 Injection (XSS)
+REQ-003,WAF blocks path-traversal patterns in URI and args (../ / %2e%2e / /etc/passwd / /proc/self),WAF Blocking,High,nginx.conf:49-55,A01 Broken Access Control
+REQ-004,WAF blocks command-injection patterns (semicolon + cat/ls/rm/wget/curl / pipe-cat / backticks / $()),WAF Blocking,High,nginx.conf:58-64,A03 Injection (Command)
+REQ-005,Response includes X-Frame-Options SAMEORIGIN header,Security Headers,Medium,nginx.conf:71,A05 Security Misconfiguration
+REQ-006,Response includes X-Content-Type-Options nosniff header,Security Headers,Medium,nginx.conf:72,A05 Security Misconfiguration
+REQ-007,Rate-limit at 10 r/s per client IP (steady state) using $binary_remote_addr key,Rate Limiting,Medium,nginx.conf:19,A04 Insecure Design
+REQ-008,Burst of 20 requests over steady rate triggers HTTP 503 with nodelay,Rate Limiting,Medium,nginx.conf:103,A04 Insecure Design
+REQ-009,Every request logged to /var/log/nginx/access.log regardless of WAF disposition,Observability,Medium,nginx.conf:75,—
+REQ-010,Only WAF-matched requests logged to /var/log/nginx/security_events.log; legitimate requests do not appear,Observability,Medium,nginx.conf:76-79,—
+REQ-011,Custom log format captures time/remote_addr/request/status/bytes/referer/UA/request_time/upstream_time/request_body/args,Observability,Low,nginx.conf:10-16,—
+REQ-012,Legitimate traffic (no signature match) proxied to backend at http://backend:3000 and response returned unmodified,Backend Availability,High,nginx.conf:102-110,—
+REQ-013,/health endpoint returns HTTP 200 with body 'healthy' and produces no access.log entry,Backend Availability,Medium,nginx.conf:113-117,—
+REQ-014,Backend not reachable directly from Docker host on port 3000 (expose-only not ports),Reverse-Proxy Isolation,High,docker-compose.yml:39-40,A05 Security Misconfiguration
+REQ-015,NGINX propagates Host / X-Real-IP / X-Forwarded-For / X-Forwarded-Proto headers to backend,Reverse-Proxy Header Propagation,Medium,nginx.conf:106-109,—
+REQ-016,WAF block returns HTTP 403 with JSON body {error: '<class> Detected', blocked: true},Error Surface,Medium,nginx.conf:82-99,—
