@@ -6,7 +6,7 @@ A portfolio of manual QA work — test plans, test cases, bug reports, explorato
 
 I'm pursuing a junior manual QA role. I enjoy the craft of finding ways software breaks, communicating defects clearly so they actually get fixed, and writing test documentation that other people can actually follow.
 
-**Contact:** *(add your email / LinkedIn here)*
+**Contact:** [github.com/TalApelfeld](https://github.com/TalApelfeld) · *(add your email / LinkedIn here)*
 
 ## What's inside
 
