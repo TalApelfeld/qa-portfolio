@@ -4,7 +4,28 @@ A portfolio of manual QA work — test plans, test cases, bug reports, explorato
 
 ## About me
 
-I'm pursuing a junior manual QA role. I enjoy the craft of finding ways software breaks, communicating defects clearly so they actually get fixed, and writing test documentation that other people can actually follow.
+Hi, I'm **Tal Apelfeld** — I'm pursuing a junior manual QA role. I enjoy the craft of finding the ways software breaks, communicating defects clearly so they actually get fixed, and writing test documentation that other people can actually follow.
+
+> *Personalize these — placeholders to replace with your own details:*
+>
+> - **Background:** *(e.g., self-taught / bootcamp / CS student at X / career changer from Y)*
+> - **What I've been doing to learn QA:** *(e.g., ISTQB Foundation prep, "Software Testing" by Ron Patton, practicing on real apps and reporting bugs to maintainers, watching The Test Tribe / Ministry of Testing content)*
+> - **Languages I speak:** *(e.g., English (fluent), Hebrew (native))*
+> - **What I'm looking for:** *(e.g., a junior manual QA role at a product company where I can grow into automation over 1–2 years)*
+> - **Location & work style:** *(e.g., based in X, open to hybrid / remote / on-site)*
+
+### Why manual QA
+
+*(One paragraph in your own words — this is the part recruiters actually read. Example draft to rewrite in your voice:)*
+
+> "I'm drawn to QA because I'm naturally the person who notices when things don't add up. I like reproducing weird behavior, narrowing it down to a minimal repro, and writing it up so a developer can fix it without needing to ping me back. I started this portfolio to practice that craft against realistic scenarios while I apply for my first QA role."
+
+### What's next on my learning path
+
+- ISTQB Foundation Level certification *(in progress / planned)*
+- Hands-on practice with Selenium IDE and Playwright (basic UI automation)
+- SQL for test data verification
+- More API testing depth — schema validation, contract testing concepts
 
 **Contact:** [github.com/TalApelfeld](https://github.com/TalApelfeld) · *(add your email / LinkedIn here)*
 
@@ -19,6 +40,7 @@ I'm pursuing a junior manual QA role. I enjoy the craft of finding ways software
 | [api-testing/](api-testing/) | Manual API test cases for use with Postman |
 | [checklists/](checklists/) | Smoke, regression, and cross-browser checklists |
 | [templates/](templates/) | Reusable templates for test cases and bug reports |
+| [docs/](docs/) | STLC overview and requirements traceability matrix |
 
 ## Skills demonstrated
 

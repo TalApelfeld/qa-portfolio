@@ -1,0 +1,40 @@
+Requirement ID,Requirement,Module,Priority,Test Case ID,Test Case Title,Test Type,Bug ID(s),Status
+REQ-AUTH-01,User can log in with valid email and password,Authentication,P1,TC-LOG-001,Login with valid credentials (happy path),Functional/Smoke,,Pass
+REQ-AUTH-02,Wrong password is rejected with a generic message,Authentication,P1,TC-LOG-002,Login with invalid password,Functional/Negative,BUG-003,Fail
+REQ-AUTH-03,System does not reveal whether an email is registered,Authentication,P1,TC-LOG-003,Login with non-existent email,Functional/Security,BUG-003,Fail
+REQ-AUTH-04,Email format is validated client-side,Authentication,P2,TC-LOG-004,Email field validation: malformed email,Validation,,Pass
+REQ-AUTH-05,Password length boundaries enforced (8-64 chars),Authentication,P2,TC-LOG-005,Password field: minimum length boundary,Boundary,,Pass
+REQ-AUTH-06,Show/hide password toggle works,Authentication,P3,TC-LOG-006,Show/hide password toggle,UI,,Pass
+REQ-AUTH-07,Account locks after 5 failed attempts for 15 minutes,Authentication,P1,TC-LOG-007,Account lockout after 5 failed attempts,Security,,Pass
+REQ-AUTH-08,"Remember me persists session for 30 days",Authentication,P2,TC-LOG-008,Remember me persists session across browser restarts,Functional,,Pass
+REQ-AUTH-09,Login form is mobile-responsive,Authentication,P2,TC-LOG-009,Login form on mobile viewport (375x667),Responsive,,Pass
+REQ-AUTH-10,Logged-in users redirected away from /login,Authentication,P3,TC-LOG-010,Logged-in user is redirected away from /login,Navigation,,Pass
+REQ-CHK-01,Guest can complete checkout with a credit card,Checkout,P1,TC-CHK-001,Guest checkout single item credit card (happy path),Functional/Smoke,,Pass
+REQ-CHK-02,Authenticated users see their saved address pre-selected,Checkout,P1,TC-CHK-002,Authenticated checkout uses saved address,Functional,,Pass
+REQ-CHK-03,Cart totals update when quantity changes,Checkout,P1,TC-CHK-003,Cart total updates when quantity changed at checkout,Functional,BUG-002,Fail
+REQ-CHK-04,Valid coupon codes apply a discount,Checkout,P1,TC-CHK-004,Valid coupon applies discount,Functional,,Pass
+REQ-CHK-05,Expired coupons are rejected with a clear message,Checkout,P2,TC-CHK-005,Expired coupon is rejected,Negative,,Pass
+REQ-CHK-06,Declined cards allow the user to retry on the same page,Checkout,P1,TC-CHK-006,Card declined out-of-funds,Negative,BUG-001,Fail
+REQ-CHK-07,Inventory check at payment prevents overselling,Checkout,P2,TC-CHK-007,Item goes out of stock mid-checkout,Edge case,,Pass
+REQ-CHK-08,Shipping fields are validated on submit,Checkout,P2,TC-CHK-008,Form validation required shipping fields,Validation,,Pass
+REQ-CHK-09,Browser back after order does not double-submit,Checkout,P2,TC-CHK-009,Browser back button after order placed,Edge case,,Pass
+REQ-CHK-10,Checkout works on mobile viewports,Checkout,P2,TC-CHK-010,Checkout on mobile (375x667),Responsive,,Pass
+REQ-SRH-01,Search returns matching products,Search,P1,TC-SRH-001,Search returns matching products (happy path),Functional/Smoke,,Pass
+REQ-SRH-02,Search is case-insensitive,Search,P2,TC-SRH-002,Case-insensitive matching,Functional,,Pass
+REQ-SRH-03,Partial/prefix matches return results,Search,P2,TC-SRH-003,Partial / prefix matching,Functional,,Pass
+REQ-SRH-04,Empty search results show a helpful state,Search,P2,TC-SRH-004,No results state,Functional/UI,,Pass
+REQ-SRH-05,Empty submission is handled gracefully,Search,P3,TC-SRH-005,Empty search submission,Edge case,,Pass
+REQ-SRH-06,Whitespace-only queries are treated as empty,Search,P3,TC-SRH-006,Whitespace-only query is treated as empty,Edge case,,Pass
+REQ-SRH-07,Autocomplete suggests products after 2 characters,Search,P2,TC-SRH-007,Search bar autocomplete suggestions,Functional/UI,,Pass
+REQ-SRH-08,Search input is safe against XSS/SQLi attempts,Search,P2,TC-SRH-008,Special character handling,Security,,Pass
+REQ-SRH-09,Out-of-stock items appear in results but are clearly marked,Search,P2,TC-SRH-009,Out-of-stock items are still findable but marked,Functional,,Pass
+REQ-SRH-10,UI result count matches API total,Search,P3,TC-SRH-010,Result count matches API response,Integration,,Pass
+REQ-API-01,Login endpoint returns a valid JWT,API,P1,TC-API-001,Login returns a valid JWT,API/Smoke,,Pass
+REQ-API-02,Login with wrong password returns 401,API,P1,TC-API-002,Login with wrong password returns 401,API/Negative,,Pass
+REQ-API-03,Login validates required fields,API,P2,TC-API-003,Missing fields return 400 with helpful errors,API/Validation,,Pass
+REQ-API-04,Protected endpoints require a valid token,API,P1,TC-API-004,Get current user requires a valid token,API/Auth,,Pass
+REQ-API-05,Authenticated users can create an order,API,P1,TC-API-005,Create order happy path,API/Functional,,Pass
+REQ-API-06,Out-of-stock SKUs are rejected with 409,API,P2,TC-API-006,Create order out-of-stock SKU returns 409,API/Negative,,Pass
+REQ-API-07,Users cannot read other users' orders,API,P1,TC-API-007,Get order is scoped to the requesting user,API/Security,,Pass
+REQ-API-08,Login endpoint is rate-limited,API,P2,TC-API-008,Rate limiting on login,API/Security,,Pass
+REQ-API-09,Product list response matches schema,API,P2,TC-API-009,Response schema sanity (smoke),API/Contract,,Pass
