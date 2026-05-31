@@ -4,7 +4,7 @@ A complete manual-QA bundle produced against my own **NGINX Security Lab** proje
 
 Every claim in any document here is backed by a `REQ-NNN`, `TC-NNN`, or `BUG-NNN` link to its source — the bundle is self-contained and auditable.
 
-> **System under test:** [NGINX Security Lab](https://github.com/TalApelfeld/nginx-security-lab) — a self-contained WAF testing lab (vulnerable Node.js target + NGINX regex-based WAF + Python attack generator + log analyzer, all in Docker Compose). The lab and this QA bundle were built solo.
+> **System under test:** **NGINX Security Lab** — a self-contained WAF testing lab (vulnerable Node.js target + NGINX regex-based WAF + Python attack generator + log analyzer, all in Docker Compose). The lab and this QA bundle were built solo. *(Lab source repository will be published shortly; happy to share access privately on request.)*
 
 ## About me
 
